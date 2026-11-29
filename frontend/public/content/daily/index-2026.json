@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-11-29",
+    "slug": "2026-11-29",
+    "edition": 1,
+    "title": "板凳连心，实干为民",
+    "keywords": [
+      "群众路线",
+      "基层治理",
+      "俯身亲民",
+      "倾听民声",
+      "务实笃行"
+    ],
+    "summary": "《板凳连心，实干为民》根据中国经济网·人民论坛网评（2026年11月27日）原题《面对面听民声，心贴心办实事》改写而成，围绕基层治理中如何做好群众工作展开。总论点：唯有以俯身亲民拉近距离、以倾听民声凝聚合力、以务实笃行办好实事，才能把群众工作做到心坎上，夯实基层治理根基。三个分论点按并列式展开：俯身亲民赢得信任、倾听民声汇聚民智、务实笃行办好实事。本讲义按「改写范文+老师逐段解析」拆解5个段落，提炼可迁移的申论大作文骨架与面试答题素材。",
+    "source": {
+      "newspaper": "中国经济网",
+      "paperDate": "2026-11-27",
+      "page": "",
+      "column": "人民论坛网评",
+      "author": "",
+      "charCount": 1211,
+      "originalUrl": "http://views.ce.cn/view/ent/202611/t20261127_3310383.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "acceptable",
+      "score": 95,
+      "subThesisCount": 2,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 60
+    },
+    "status": "published",
+    "generatedAt": "2026-11-29T15:32:36+08:00",
+    "contentHash": "sha256:e90c52c67bf42eee2fa739802e1953da827a0cab6cbbe3ab9750e9fb8bfd4e54"
+  },
+  {
     "date": "2026-11-28",
     "slug": "2026-11-28",
     "edition": 1,
