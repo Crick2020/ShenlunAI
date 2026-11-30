@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-11-30",
+    "slug": "2026-11-30",
+    "edition": 1,
+    "title": "山乡课堂求真知 振兴路上践初心",
+    "keywords": [
+      "乡村振兴",
+      "基层治理",
+      "选调生成长",
+      "调查研究",
+      "担当作为"
+    ],
+    "summary": "《山乡课堂求真知 振兴路上践初心》根据共产党员网·培训札记（2026-11-25）改写而成，围绕选调生到村任职的成长路径展开。文章以培训班为切入点，提出总论点：唯有以赤诚之心找准坐标、以笃行之志练就本领、以合力之智共促振兴，才能在乡村一线扎根成长、不负使命。三个分论点并列展开：以赤诚之心找准坐标，在明晰方向中守好初心；以笃行之志练就本领，在田头案头间增长才干；以合力之智共促振兴，在学用贯通中干成实事。结尾回扣标题，收束三个分论点，升华到把青春汗水挥洒在乡村振兴的大地上。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-11-25",
+      "page": "",
+      "column": "培训札记",
+      "author": "全部作品",
+      "charCount": 1530,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6813430"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "acceptable",
+      "score": 95,
+      "subThesisCount": 2,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 58
+    },
+    "status": "published",
+    "generatedAt": "2026-11-30T16:29:57+08:00",
+    "contentHash": "sha256:0c31f9b86bf2b45998a022406b87d51f55293368e0ef07e9b2045b832f8ab007"
+  },
+  {
     "date": "2026-11-29",
     "slug": "2026-11-29",
     "edition": 1,
