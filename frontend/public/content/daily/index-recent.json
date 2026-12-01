@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-02",
+    "slug": "2026-12-02",
+    "edition": 1,
+    "title": "以正能量铸魂、以管得住筑基、以用得好赋能，建好网上精神家园",
+    "keywords": [
+      "网络生态治理",
+      "正能量引领",
+      "管网治网",
+      "网络强国",
+      "国际传播"
+    ],
+    "summary": "《以正能量铸魂、以管得住筑基、以用得好赋能，建好网上精神家园》根据共产党员网·先锋文汇（2026-11-30）原题《坚持正能量管得住用得好 建好网上精神家园》改写而成，围绕网络空间治理这一考点展开。总论点为唯有以正能量铸魂、以管得住筑基、以用得好赋能，才能使互联网这个最大变量变成事业发展的最大增量；三个分论点按并列式展开：以正能量铸魂锚定航向、以管得住筑基筑牢底线、以用得好赋能激活效能，结尾回扣标题并收束三者关系。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-11-30",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1415,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6816499"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 78
+    },
+    "status": "published",
+    "generatedAt": "2026-12-02T00:10:20+08:00",
+    "contentHash": "sha256:8bb7f600e401ab3a73db2a972c4d2b147eeebeb47216c5ad0af7c88fcdbf902c"
+  },
+  {
     "date": "2026-11-30",
     "slug": "2026-11-30",
     "edition": 1,
