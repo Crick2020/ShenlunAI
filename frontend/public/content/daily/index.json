@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-03",
+    "slug": "2026-12-03",
+    "edition": 1,
+    "title": "走好网上群众路线 夯实党的执政根基",
+    "keywords": [
+      "网上群众路线",
+      "民意表达",
+      "思想共识",
+      "治理效能",
+      "执政根基"
+    ],
+    "summary": "《走好网上群众路线 夯实党的执政根基》根据共产党员网·先锋文汇2026年12月1日文章《站稳人民立场 走好新时代网上群众路线》改写而成，围绕网上群众路线这一核心考点，按申论大作文规范重组为“总论点+三个对仗分论点+结尾”的并列式结构。总论点以网为桥、以网为媒、以网为基走深走实网上群众路线；三个分论点分别从畅通民意表达、凝聚思想共识、激活治理效能展开，三者相互贯通、协同发力，共同夯实党的执政根基。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-01",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1447,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6817080"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 88
+    },
+    "status": "published",
+    "generatedAt": "2026-12-03T05:39:23+08:00",
+    "contentHash": "sha256:282f628c8cc1e2dd364724bad1dc3f0e64941005d40ace39c8fedda9babdf3f1"
+  },
+  {
     "date": "2026-12-02",
     "slug": "2026-12-02",
     "edition": 1,
