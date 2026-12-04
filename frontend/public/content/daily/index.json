@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-04",
+    "slug": "2026-12-04",
+    "edition": 1,
+    "title": "以网聚民心 以文化育新风",
+    "keywords": [
+      "网上群众路线",
+      "网络生态治理",
+      "网络文明",
+      "数字文化",
+      "内容供给"
+    ],
+    "summary": "《以网聚民心 以文化育新风》根据共产党员网·先锋文汇2026年12月3日文章《走好新时代网上群众路线 守好精神家园》改写而成，围绕网络生态治理与网上群众路线展开。总论点：唯有以内容供给强引领、以文明共建育新风、以数字赋能传文脉，才能让互联网成为凝聚共识、滋养心灵的精神家园。三个分论点并列展开：以内容供给强引领，让主流思想直抵人心；以文明共建育新风，让崇德向善蔚然成风；以数字赋能传文脉，让优秀文化浸润人心。结构为总—分—总，分论点间为并列关系，结尾回扣标题并收束三个分论点。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-03",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "扎根地域特色",
+      "charCount": 1256,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6818256"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 79
+    },
+    "status": "published",
+    "generatedAt": "2026-12-04T09:08:43+08:00",
+    "contentHash": "sha256:6e8e53fc58e2ba857ff36fd16e4858e72a8ca6bebcbdedb7caeb12d740c44321"
+  },
+  {
     "date": "2026-12-03",
     "slug": "2026-12-03",
     "edition": 1,
