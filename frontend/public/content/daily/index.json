@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-05",
+    "slug": "2026-12-05",
+    "edition": 1,
+    "title": "以网为翼 赋能乡村全面振兴",
+    "keywords": [
+      "网络阵地",
+      "乡村全面振兴",
+      "基层治理",
+      "网络文明",
+      "理论宣传"
+    ],
+    "summary": "《以网为翼 赋能乡村全面振兴》根据共产党员网·先锋文汇（2026-12-03）原题《用好互联网阵地 推进乡村全面振兴》改写而成，围绕基层村务工作者如何用好互联网阵地这一考点展开。文章总论点为：唯有以正确导向引领理论宣传、以示范引导涵养网络文明、以服务群众创新基层治理，才能让互联网成为推进乡村全面振兴的有力抓手。三个分论点呈并列式：以正确导向引领理论宣传，让党的声音深入基层；以示范引导涵养网络文明，让清朗空间共同守护；以服务群众创新基层治理，让网络平台成为桥梁。结构为总—分—总，结尾回扣标题、收束全文。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-03",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1185,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6818692"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 88
+    },
+    "status": "published",
+    "generatedAt": "2026-12-05T15:52:59+08:00",
+    "contentHash": "sha256:8220b6e47281c876859972278e950b3b429a256a3d207729f1c779666f099726"
+  },
+  {
     "date": "2026-12-04",
     "slug": "2026-12-04",
     "edition": 1,
