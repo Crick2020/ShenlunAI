@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-06",
+    "slug": "2026-12-06",
+    "edition": 1,
+    "title": "以宪为纲固根本 以法为轨行致远",
+    "keywords": [
+      "宪法实施",
+      "法治权威",
+      "人民立场",
+      "依法治国",
+      "法治中国"
+    ],
+    "summary": "《以宪为纲固根本 以法为轨行致远》根据人民网·壹时评（2026-12-02）原题《让宪法走进人民群众，让法治…》改写而成，围绕宪法实施与法治建设展开。文章以“宪法生命和权威在于实施”为总论点，按“立起宪法之纲—夯实实施之基—彰显法治之温”三个并列分论点展开：以纲举目张筑牢治国根基，以有效管用释放法治效能，以人民立场凝聚守法共识。结构为总—分—总，三个分论点句式对仗、逻辑递进，结尾回扣标题并升华至法治中国与中国式现代化。",
+    "source": {
+      "newspaper": "人民网",
+      "paperDate": "2026-12-02",
+      "page": "",
+      "column": "壹时评",
+      "author": "",
+      "charCount": 1085,
+      "originalUrl": "http://opinion.people.com.cn/n1/2026/1202/c223228-40844401.html"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 88
+    },
+    "status": "published",
+    "generatedAt": "2026-12-06T15:39:56+08:00",
+    "contentHash": "sha256:ab93060c4191cff1319f868d3b5d510b4eedca7975d8ae73a7201b443cc4d4f1"
+  },
+  {
     "date": "2026-12-05",
     "slug": "2026-12-05",
     "edition": 1,
