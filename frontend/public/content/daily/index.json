@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-08",
+    "slug": "2026-12-08",
+    "edition": 1,
+    "title": "守好农家书屋“小阵地” 激活乡村振兴“大文化”",
+    "keywords": [
+      "农家书屋",
+      "乡村文化振兴",
+      "服务创新",
+      "学用相长",
+      "精神文明"
+    ],
+    "summary": "《守好农家书屋“小阵地” 激活乡村振兴“大文化”》根据共产党员网·先锋文汇（2026-12-07）原题《守好农家书屋精神阵地 以书香赋能乡村振兴》改写而成，围绕农家书屋“建起来容易、活起来难”的现实问题，提出以守土尽责筑牢思想根基、以服务创新惠及千家万户、以学用相长赋能乡村发展的总论点，三个分论点呈并列式结构，分别从阵地建设、服务供给、成果转化三个层面展开，结尾回扣标题、收束分论点并升华愿景，为乡村文化振兴提供可借鉴的申论大作文框架。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-07",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1262,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6820285"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 75
+    },
+    "status": "published",
+    "generatedAt": "2026-12-08T18:58:37+08:00",
+    "contentHash": "sha256:1ed3ceaa68fbfc1f5f508bd869a539735328d016dadfe51d23a51f3b0c1814e4"
+  },
+  {
     "date": "2026-12-07",
     "slug": "2026-12-07",
     "edition": 1,
