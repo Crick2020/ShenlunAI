@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-09",
+    "slug": "2026-12-09",
+    "edition": 1,
+    "title": "把“云端窗口”变成“连心纽带”",
+    "keywords": [
+      "网上群众路线",
+      "网络民意",
+      "问计于民",
+      "闭环机制",
+      "基层治理"
+    ],
+    "summary": "《把“云端窗口”变成“连心纽带”》根据共产党员网·先锋文汇2026年12月7日文章《守护网上精神家园 走好新时代党的群众路线》改写而成，围绕走好网上群众路线这一考点，以“探头察民情、平台集民智、闭环解民忧”为总论点，下设三个并列分论点：以“云端探头”察民情、以“指尖平台”集民智、以“闭环机制”解民忧，结尾回扣标题并升华，结构为总—分—总，分论点句式平行。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-07",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1365,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6819744"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "acceptable",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 64
+    },
+    "status": "published",
+    "generatedAt": "2026-12-09T19:30:30+08:00",
+    "contentHash": "sha256:559a15ae9fe7eefdc5fb08b88c5c65b467f497738fc82c6865d572b2fcd83592"
+  },
+  {
     "date": "2026-12-08",
     "slug": "2026-12-08",
     "edition": 1,
