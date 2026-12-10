@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-10",
+    "slug": "2026-12-10",
+    "edition": 1,
+    "title": "以党建链赋能产业链 激活乡村振兴红色引擎",
+    "keywords": [
+      "党建引领",
+      "产业链升级",
+      "乡村振兴",
+      "组织优势转化",
+      "特色产业"
+    ],
+    "summary": "《以党建链赋能产业链 激活乡村振兴红色引擎》根据共产党员网·先锋文汇2026年12月9日文章改写而成，围绕广西田阳区番茄产业实践，提炼出“以党建链筑牢产业根基、以党建链提升产品价值、以党建链畅通市场循环”三个并列分论点，论证如何将组织优势转化为发展胜势，为乡村振兴注入持久动力。全文按“总论点—三个分论点—结尾”的申论大作文结构展开，保留原文数据、案例与金句，仅供学习交流。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-09",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1137,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6821224"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 88
+    },
+    "status": "published",
+    "generatedAt": "2026-12-10T22:31:42+08:00",
+    "contentHash": "sha256:848fd9b85c7e464c585dfe7bc26cc5ac2b108985030225587f6cd3a414273819"
+  },
+  {
     "date": "2026-12-09",
     "slug": "2026-12-09",
     "edition": 1,
