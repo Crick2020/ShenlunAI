@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-11",
+    "slug": "2026-12-11",
+    "edition": 1,
+    "title": "以识才育才用才激活乡土人才内生动力",
+    "keywords": [
+      "乡土人才",
+      "乡村振兴",
+      "人才振兴",
+      "识才育才用才",
+      "内生动力"
+    ],
+    "summary": "《以识才育才用才激活乡土人才内生动力》根据人民论坛网·人民论坛网评（2026-12-11）原题《育好乡土人才 激活内生动力》改写而成，围绕乡土人才是乡村全面振兴中坚力量这一核心考点展开。总论点：唯有以慧眼识才、以匠心育才、以舞台用才，才能让乡土人才破土冒尖、扎根壮苗、拔节生长，为乡村全面振兴注入不竭内生动力。三个分论点并列展开：以慧眼识才在田间地头挖出“金种子”；以匠心育才在实践磨砺中锻造“好把式”；以舞台用才在产业一线催生“新蝶变”。全文按“总论点—三个并列分论点—结尾”结构组织，结尾回扣标题并收束升华。",
+    "source": {
+      "newspaper": "人民论坛网",
+      "paperDate": "2026-12-11",
+      "page": "",
+      "column": "人民论坛网评",
+      "author": "",
+      "charCount": 1104,
+      "originalUrl": "https://www.rmlt.com.cn/2026/1211/759460.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 75
+    },
+    "status": "published",
+    "generatedAt": "2026-12-11T23:12:52+08:00",
+    "contentHash": "sha256:bd3d9b3c1c9602d02389eab76d44f50411af953ef30f87b7efbefa7c6943056f"
+  },
+  {
     "date": "2026-12-10",
     "slug": "2026-12-10",
     "edition": 1,
