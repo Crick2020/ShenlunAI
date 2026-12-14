@@ -161,21 +161,30 @@ def _persist_json(conn: sqlite3.Connection):
 def init_db():
     global _conn
     with _lock:
+        # 注意顺序：先把 row_factory 设好、初始化全部完成后，最后才发布 _conn。
+        # 否则并发请求可能拿到"半初始化"的连接（row_factory 还是 None），
+        # 导致 dict(row) 拿到裸元组而报 ValueError。
         if _SQLITE_PATH:
-            _conn = sqlite3.connect(_SQLITE_PATH, timeout=10.0, check_same_thread=False)
-            _create_schema(_conn)
+            conn = sqlite3.connect(_SQLITE_PATH, timeout=10.0, check_same_thread=False)
+        else:
+            conn = sqlite3.connect(":memory:", check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        _create_schema(conn)
+        if not _SQLITE_PATH:
+            _load_from_json(conn)
+        _conn = conn
+        if _SQLITE_PATH:
             print(f"[支付库] SQLite 持久化: {_SQLITE_PATH}")
         else:
-            _conn = sqlite3.connect(":memory:", check_same_thread=False)
-            _create_schema(_conn)
-            _load_from_json(_conn)
             print(f"[支付库] 内存+JSON 模式（{_JSON_FALLBACK}）")
-        _conn.row_factory = sqlite3.Row
 
 
 def _db() -> sqlite3.Connection:
+    global _conn
     if _conn is None:
-        init_db()
+        with _lock:
+            if _conn is None:
+                init_db()
     return _conn
 
 
