@@ -358,29 +358,40 @@ def validate_config() -> list:
         _ser = None
 
     # 真正解析密钥内容：文件存在但内容坏了（粘贴丢换行/粘成证书）也能在这里发现，
-    # 不必等到用户付款时才报错。
+    # 不必等到用户付款时才报错。失败时附带文件首段（PEM 首行只是标记，不涉密），便于定位。
+    def _head_of(p: str) -> str:
+        try:
+            with open(p, "rb") as f:
+                return f.read(48).decode("utf-8", "ignore").replace("\n", "\\n").replace("\r", "")
+        except Exception:
+            return "(读取失败)"
+
     if _ser is not None:
         if pk and os.path.exists(pk):
             try:
                 _ser.load_pem_private_key(_read_pem(pk), password=None)
             except Exception as e:
                 problems.append(
-                    f"商户私钥无法解析（{type(e).__name__}）：确认粘贴的是 apiclient_key.pem 完整内容"
-                    "（含 BEGIN/END 行、换行未丢失），不要粘成 apiclient_cert.pem"
+                    f"商户私钥无法解析（{type(e).__name__}）：文件开头=\"{_head_of(pk)}\"；"
+                    "应为 -----BEGIN PRIVATE KEY----- 或 BEGIN RSA PRIVATE KEY"
                 )
         if pub and os.path.exists(pub):
             try:
                 _ser.load_pem_public_key(_read_pem(pub))
             except Exception:
                 problems.append(
-                    "微信支付公钥无法解析：确认文件以 -----BEGIN PUBLIC KEY----- 开头，而不是证书"
+                    f"微信支付公钥无法解析：文件开头=\"{_head_of(pub)}\"；"
+                    "应为 -----BEGIN PUBLIC KEY-----"
                 )
         if cert and os.path.exists(cert):
             try:
                 from cryptography.x509 import load_pem_x509_certificate as _load_cert
                 _load_cert(_read_pem(cert))
             except Exception:
-                problems.append("平台证书无法解析：确认文件以 -----BEGIN CERTIFICATE----- 开头")
+                problems.append(
+                    f"平台证书无法解析：文件开头=\"{_head_of(cert)}\"；"
+                    "应为 -----BEGIN CERTIFICATE-----"
+                )
 
     return problems
 
