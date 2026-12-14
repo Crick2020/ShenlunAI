@@ -20,6 +20,7 @@ import sys
 import os
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from stats_db import record_submit, get_stats
+from pay_routes import router as pay_router
 
 
 
@@ -41,6 +42,7 @@ def _record_submit_stat(is_essay: bool, client_ip: Optional[str] = None) -> None
 
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=500)
+app.include_router(pay_router)
 
 _papers_index: list = []
 _papers_cache: Dict[str, dict] = {}

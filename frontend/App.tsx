@@ -229,6 +229,8 @@ const App: React.FC = () => {
     answer: string;
     images?: string[];
   } | null>(null);
+  /** 支付下单时一并存进订单的批改请求体（真实模式后端异步批改用） */
+  const [pendingGradePayload, setPendingGradePayload] = useState<Record<string, unknown> | undefined>(undefined);
   /** 每次点击「批改」时冻结的作答快照，确保提交到后端的一定是本次上传的答案（避免误用旧会话/旧答案） */
   const pendingGradingSnapshotRef = useRef<{
     question: Question;
@@ -631,7 +633,19 @@ const App: React.FC = () => {
     const snapshot = { question, answer, images };
     setPendingGrading(snapshot);
     pendingGradingSnapshotRef.current = snapshot;
+    // 构造完整批改请求体，随下单存进订单，供真实模式后端异步批改使用
+    setPendingGradePayload(selectedPaper
+      ? geminiService.buildGradePayload(selectedPaper.id, selectedPaper.materials, question, answer, images)
+      : undefined);
     setIsPaymentModalOpen(true);
+  };
+
+  // 支付成功后由后端异步批改产出的报告；提供时前端不再重复调用 /api/grade
+  const paidReportRef = useRef<any>(null);
+
+  const handlePaidReport = (gradeResult: any) => {
+    paidReportRef.current = gradeResult;
+    executeGrading();
   };
 
   const executeGrading = async () => {
@@ -642,14 +656,17 @@ const App: React.FC = () => {
     setIsGrading(true);
 
     try {
-      // 使用点击「批改」时冻结的快照发起请求，确保后端批改的一定是本次上传的答案（新对话）
-      const rawResult: any = await geminiService.gradeEssay(
-        selectedPaper.id,
-        selectedPaper.materials,
-        snapshot.question,
-        snapshot.answer,
-        snapshot.images
-      );
+      // 优先使用后端支付链路产出的报告（权威来源），避免重复批改
+      const rawResult: any = paidReportRef.current
+        ? paidReportRef.current
+        : await geminiService.gradeEssay(
+            selectedPaper.id,
+            selectedPaper.materials,
+            snapshot.question,
+            snapshot.answer,
+            snapshot.images
+          );
+      paidReportRef.current = null;
 
       // 后端现在直接返回 Markdown 正文（content/modelRawOutput），前端仅展示该内容
       const mainContent = (rawResult?.content ?? rawResult?.modelRawOutput ?? '').trim();
@@ -786,8 +803,11 @@ const App: React.FC = () => {
           isOpen={isPaymentModalOpen} 
           type={pendingGrading.question.type}
           paperId={selectedPaper?.id}
+          questionId={pendingGrading.question.id}
+          gradePayload={pendingGradePayload}
           onClose={() => setIsPaymentModalOpen(false)}
           onPay={executeGrading}
+          onPaid={handlePaidReport}
         />
       )}
 

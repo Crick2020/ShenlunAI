@@ -2,11 +2,17 @@
 .next/
 node_modules/
 .env
+.env.local
 .vscode/
 dist/
 .umeng-cli/
 frontend/android_backup_*/
 frontend/android_original_backup_*.zip
+
+# 微信支付证书/私钥，绝不入库（泄露=别人可冒充商户收款）
+backend/certs/
+*.pem
+*.p12
 
 *.db
 __pycache__/

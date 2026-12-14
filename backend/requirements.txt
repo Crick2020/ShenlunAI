@@ -1,3 +1,5 @@
 fastapi
 uvicorn[standard]
 pdfplumber
+# 微信支付 V3 签名 / 验签 / 回调解密依赖（PAY_MOCK=false 时必需）
+cryptography

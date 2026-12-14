@@ -1,9 +1,11 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import QRCode from 'qrcode';
 import { QuestionType } from '../types';
 import { track } from '../services/analytics';
+import { createOrder, getOrderStatus, isDesktopUA, isWeChatUA } from '../services/paymentService';
 
 const REPORT_EXAMPLE_MARKDOWN = `# 申论批改报告
 **试卷**：2023年公务员多省联考《申论》题（安徽A、普通选调卷）
@@ -145,15 +147,109 @@ interface PaymentModalProps {
   isOpen: boolean;
   type: QuestionType;
   paperId?: string;
+  questionId?: string;
+  /** 下单时存进订单的完整批改请求体，真实模式后端异步批改用 */
+  gradePayload?: Record<string, unknown>;
   onClose: () => void;
   onPay: () => void;
+  /** 支付成功且批改完成后回传后端报告；提供时前端不再重复调用 /api/grade */
+  onPaid?: (gradeResult: any) => void;
 }
 
-const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, onClose, onPay }) => {
+type PayPhase = 'idle' | 'creating' | 'waiting-pay' | 'grading' | 'refunded' | 'error';
+
+const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, questionId, gradePayload, onClose, onPay, onPaid }) => {
   const [showExampleMobile, setShowExampleMobile] = useState(false);
-  
-  if (!isOpen) return null;
+  const [phase, setPhase] = useState<PayPhase>('idle');
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
+  const [orderNo, setOrderNo] = useState<string>('');
+  const [errorMsg, setErrorMsg] = useState<string>('');
+  const pollRef = useRef<number | null>(null);
+
+  const desktop = isDesktopUA();
+  const inWeChat = isWeChatUA();
   const originalPrice = type === QuestionType.SMALL ? 0.49 : 0.99;
+  // 限时促销价：小题 ¥0.19、大作文 ¥0.39（划线价为原价 0.49/0.99）
+  const promoPrice = type === QuestionType.SMALL ? 0.19 : 0.39;
+
+  // 关闭时清理轮询
+  useEffect(() => {
+    if (!isOpen && pollRef.current) {
+      clearTimeout(pollRef.current);
+      pollRef.current = null;
+    }
+  }, [isOpen]);
+
+  const stopPolling = () => {
+    if (pollRef.current) {
+      clearTimeout(pollRef.current);
+      pollRef.current = null;
+    }
+  };
+
+  const startPolling = (outTradeNo: string) => {
+    const tick = async () => {
+      try {
+        const s = await getOrderStatus(outTradeNo);
+        if (s.status === 'COMPLETED') {
+          stopPolling();
+          if (onPaid && s.grade_result) onPaid(s.grade_result);
+          else onPay();
+          return;
+        }
+        if (s.status === 'REFUNDED' || s.status === 'REFUND_FAILED') {
+          stopPolling();
+          setPhase('refunded');
+          return;
+        }
+        if (s.status === 'PAY_FAILED' || s.status === 'CLOSED') {
+          stopPolling();
+          setPhase('error');
+          setErrorMsg('支付未完成或订单已关闭，请重新发起');
+          return;
+        }
+        // 支付成功、批改中：切换状态继续轮询
+        if (s.status === 'PAID' || s.status === 'GRADING') setPhase('grading');
+        pollRef.current = window.setTimeout(tick, 1500);
+      } catch (e: any) {
+        stopPolling();
+        setPhase('error');
+        setErrorMsg(e?.message || '查询支付状态失败');
+      }
+    };
+    pollRef.current = window.setTimeout(tick, 1500);
+  };
+
+  const handleStartPay = async () => {
+    if (!desktop) {
+      // 手机端 H5 本期未开通，微信内还需提示外部打开
+      setPhase('error');
+      setErrorMsg(inWeChat
+        ? '微信内暂不支持支付，请在手机浏览器中打开本页'
+        : '手机端支付功能开通中，请暂时使用电脑端完成支付');
+      return;
+    }
+    setPhase('creating');
+    setErrorMsg('');
+    try {
+      const r = await createOrder({
+        questionType: type === QuestionType.SMALL ? 'SMALL' : 'ESSAY',
+        paperId,
+        questionKey: questionId,
+        gradePayload,
+      });
+      setOrderNo(r.out_trade_no);
+      const url = await QRCode.toDataURL(r.code_url, { width: 240, margin: 1, color: { dark: '#1d1d1f', light: '#ffffff' } });
+      setQrDataUrl(url);
+      setPhase('waiting-pay');
+      startPolling(r.out_trade_no);
+    } catch (e: any) {
+      setPhase('error');
+      setErrorMsg(e?.message || '创建订单失败，请稍后重试');
+    }
+  };
+
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-0 md:p-6 lg:p-8 animate-in fade-in duration-300">
@@ -193,39 +289,68 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, onCl
                   <span className="text-lg md:text-xl font-bold mr-1 line-through">¥</span>
                   <span className="text-2xl md:text-3xl font-bold tracking-tighter line-through">{originalPrice.toFixed(2)}</span>
                 </div>
-                <div className="text-[#34c759] font-black text-2xl md:text-3xl tracking-tight">限时免费</div>
+                <div className="text-[#34c759] font-black text-2xl md:text-3xl tracking-tight">限时¥{promoPrice.toFixed(2)}</div>
               </div>
             </div>
 
-            {/* QR Code Area - 先隐藏 */}
-            <div className="hidden flex-col items-center pt-1">
-              <div className="bg-white p-4 rounded-[32px] shadow-[0_15px_40px_rgba(0,0,0,0.06)] border border-black/[0.03] mb-4 group transition-transform hover:scale-105 duration-500">
-                <img 
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=pay-mock" 
-                  className="w-36 h-36 md:w-44 md:h-44 rounded-xl"
-                  alt="Payment QR"
-                />
+            {/* 二维码 / 支付状态区 */}
+            {(phase === 'waiting-pay' || phase === 'grading') && qrDataUrl && (
+              <div className="flex flex-col items-center pt-1">
+                <div className="bg-white p-4 rounded-[32px] shadow-[0_15px_40px_rgba(0,0,0,0.06)] border border-black/[0.03] mb-4">
+                  <img src={qrDataUrl} className="w-44 h-44 rounded-xl" alt="微信支付二维码" />
+                </div>
+                <div className="flex items-center space-x-2 text-[#07c160] font-bold text-xs bg-[#07c160]/5 px-5 py-2 rounded-full border border-[#07c160]/10">
+                  <i className="fab fa-weixin text-base"></i>
+                  <span>{phase === 'grading' ? '支付成功，批改中…' : '请使用微信扫码支付'}</span>
+                </div>
+                {orderNo && (
+                  <p className="mt-3 text-[10px] text-[#86868b] font-mono break-all text-center px-2">订单号 {orderNo}</p>
+                )}
               </div>
-              <div className="flex items-center space-x-2 text-[#07c160] font-bold text-xs bg-[#07c160]/5 px-5 py-2 rounded-full border border-[#07c160]/10">
-                <i className="fab fa-weixin text-base"></i>
-                <span>微信扫码支付</span>
+            )}
+
+            {phase === 'refunded' && (
+              <div className="flex flex-col items-center pt-4 text-center">
+                <i className="fas fa-rotate-left text-3xl text-[#ef9f27] mb-3"></i>
+                <p className="text-sm font-bold text-[#1d1d1f]">批改未能完成，已为你自动退款</p>
+                <p className="text-xs text-[#86868b] mt-2">款项将原路退回，请留意微信支付通知</p>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="mt-6 space-y-3">
-            {/* Primary Action Button (WeChat Pay Style on Mobile) */}
-            <button 
-              onClick={() => { track.paymentModalConfirm(paperId); onPay(); }}
-              className="md:hidden w-full bg-[#07c160] text-white py-4 rounded-[20px] font-bold text-base shadow-xl shadow-green-500/20 active:scale-[0.98] transition-all flex items-center justify-center"
-            >
-              <span>立即批改</span>
-            </button>
-            
-            {/* Report Example Button (Mobile Only) */}
-            <button 
+            {phase === 'idle' && (
+              <button
+                onClick={() => { track.paymentModalConfirm(paperId); handleStartPay(); }}
+                className="w-full bg-[#07c160] text-white py-4 rounded-[20px] font-bold text-base shadow-xl shadow-green-500/20 active:scale-[0.98] transition-all"
+              >
+                <span>确认支付并批改</span>
+              </button>
+            )}
+
+            {(phase === 'creating' || phase === 'waiting-pay' || phase === 'grading') && (
+              <button disabled className="w-full bg-[#e8e8ed] text-[#86868b] py-3 rounded-[20px] font-bold text-sm cursor-not-allowed">
+                {phase === 'creating' ? '正在创建订单…' : phase === 'grading' ? '批改进行中…' : '等待扫码支付…'}
+              </button>
+            )}
+
+            {(phase === 'error' || phase === 'refunded') && (
+              <button
+                onClick={() => { setPhase('idle'); setQrDataUrl(''); setErrorMsg(''); }}
+                className="w-full bg-[#0071e3] text-white py-3 rounded-[20px] font-bold text-sm hover:opacity-95 transition-all"
+              >
+                重新发起
+              </button>
+            )}
+
+            {phase === 'error' && errorMsg && (
+              <p className="text-center text-xs text-[#a32d2d] font-medium px-4">{errorMsg}</p>
+            )}
+
+            {/* Report Example Button */}
+            <button
               onClick={() => setShowExampleMobile(true)}
-              className="md:hidden w-full bg-[#f5f5f7] text-[#1d1d1f] py-3 rounded-[20px] font-bold text-[13px] flex items-center justify-center space-x-2 border border-black/[0.05]"
+              className="w-full bg-[#f5f5f7] text-[#1d1d1f] py-3 rounded-[20px] font-bold text-[13px] flex items-center justify-center space-x-2 border border-black/[0.05]"
             >
               <i className="fas fa-file-invoice-dollar text-[#0071e3]"></i>
               <span>查看批改报告示例</span>
@@ -234,15 +359,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, onCl
             <p className="text-center text-[10px] text-[#86868b] font-medium leading-relaxed opacity-60 px-4">
               支付成功后，阅卷系统将在15-30秒内完成深度诊断报告，支持随时回看
             </p>
-            {/* Mock pay button for desktop/testing */}
-            <div className="hidden md:block mt-4">
-              <button
-                onClick={() => { track.paymentModalConfirm(paperId); onPay(); }}
-                className="w-full bg-[#0071e3] text-white py-3 rounded-[12px] font-bold text-sm shadow-md hover:opacity-95 active:scale-[0.99] transition-all"
-              >
-                确定
-              </button>
-            </div>
           </div>
         </div>
 
