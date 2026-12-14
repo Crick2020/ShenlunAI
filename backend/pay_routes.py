@@ -502,3 +502,31 @@ if not wxpay.is_mock():
         print("=" * 64)
     else:
         print("[微信支付] 真实模式配置自检通过")
+
+
+# ── 临时诊断接口（排查线上库结构问题，排查完删除）────────────────────────────
+@router.get("/api/pay/_diag")
+async def pay_diag():
+    import sqlite3
+    info: Dict[str, Any] = {"db_path_env": os.getenv("PAY_DB_PATH") or "(未设置)"}
+    try:
+        conn = pay_db._db()
+        info["row_factory"] = str(conn.row_factory)
+        info["orders_cols"] = [r[1] for r in conn.execute("PRAGMA table_info(orders)").fetchall()]
+        info["refunds_cols"] = [r[1] for r in conn.execute("PRAGMA table_info(refunds)").fetchall()]
+        info["orders_count"] = conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+        try:
+            rows = conn.execute("SELECT * FROM orders ORDER BY created_at DESC LIMIT 1").fetchall()
+            info["orderby_ok"] = True
+            info["sample"] = [dict(r) for r in rows]
+        except Exception as e:
+            info["orderby_ok"] = False
+            info["orderby_error"] = f"{type(e).__name__}: {e}"
+        try:
+            info["dict_ok"] = dict(conn.execute("SELECT 1 AS a").fetchone()) == {"a": 1}
+        except Exception as e:
+            info["dict_ok"] = False
+            info["dict_error"] = f"{type(e).__name__}: {e}"
+    except Exception as e:
+        info["db_error"] = f"{type(e).__name__}: {e}"
+    return info
