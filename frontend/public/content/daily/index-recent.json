@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-14",
+    "slug": "2026-12-14",
+    "edition": 1,
+    "title": "多谋一步 少挖一次",
+    "keywords": [
+      "城市更新",
+      "系统谋划",
+      "规划刚性",
+      "民心标尺",
+      "治理精细化"
+    ],
+    "summary": "《多谋一步 少挖一次》根据人民论坛网·人民论坛网评（2026年12月14日）改写而成，围绕城市更新中“重复开挖”这一民生痛点，以“多谋一步、少挖一次”为总论点，从系统谋划统揽全局、规划刚性管住长远、民心标尺检验成效三个并列分论点展开，落脚于把民生工程建成民心工程，体现治理精细化的核心考点。",
+    "source": {
+      "newspaper": "人民论坛网",
+      "paperDate": "2026-12-14",
+      "page": "",
+      "column": "人民论坛网评",
+      "author": "",
+      "charCount": 1288,
+      "originalUrl": "https://www.rmlt.com.cn/2026/1214/759551.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 79
+    },
+    "status": "published",
+    "generatedAt": "2026-12-14T22:14:25+08:00",
+    "contentHash": "sha256:b6e6096403b36580facbf891a4d362ba14ee4c02e327c0bbd4136a5e5bbbccd8"
+  },
+  {
     "date": "2026-12-13",
     "slug": "2026-12-13",
     "edition": 1,
