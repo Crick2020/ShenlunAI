@@ -529,4 +529,23 @@ async def pay_diag():
             info["dict_error"] = f"{type(e).__name__}: {e}"
     except Exception as e:
         info["db_error"] = f"{type(e).__name__}: {e}"
+
+    import traceback
+    # A. 纯建单（只碰数据库，不碰微信）
+    try:
+        pay_db.create_order("DIAG" + str(int(time.time())), "SMALL", 19)
+        info["db_insert_ok"] = True
+    except Exception:
+        info["db_insert_ok"] = False
+        info["db_insert_error"] = traceback.format_exc()[-900:]
+
+    # B. 商户私钥签名（只读文件 + 计算，不发网络请求）
+    try:
+        hdr = wxpay._build_auth("POST", "/v3/pay/transactions/native", "{}")
+        info["sign_ok"] = True
+        info["sign_prefix"] = hdr[:70]
+    except Exception:
+        info["sign_ok"] = False
+        info["sign_error"] = traceback.format_exc()[-900:]
+
     return info
