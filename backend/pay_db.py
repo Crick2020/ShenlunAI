@@ -145,13 +145,15 @@ def _load_from_json(conn: sqlite3.Connection):
 
 def _persist_json(conn: sqlite3.Connection):
     try:
+        # 注意：绝不能把 row_factory 改回 None。
+        # 这是共享连接，改回去会导致后续所有 dict(row) 拿到裸元组而报错
+        # （历史上就是这里埋的坑：第一次建单成功后，全站订单查询开始 500）。
         conn.row_factory = sqlite3.Row
         orders = [dict(r) for r in conn.execute("SELECT * FROM orders").fetchall()]
         refunds = [dict(r) for r in conn.execute("SELECT * FROM refunds").fetchall()]
         events = [dict(r) for r in conn.execute(
             "SELECT dedup_key,out_trade_no,event_type,detail,created_at FROM payment_events"
         ).fetchall()]
-        conn.row_factory = None
         with open(_JSON_FALLBACK, "w", encoding="utf-8") as f:
             json.dump({"orders": orders, "refunds": refunds, "events": events}, f, ensure_ascii=False)
     except Exception as e:

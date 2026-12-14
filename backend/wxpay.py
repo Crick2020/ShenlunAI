@@ -192,17 +192,23 @@ def decrypt_resource(resource: Dict[str, Any]) -> Dict[str, Any]:
 # ── HTTP 调用 ─────────────────────────────────────────────────────────────────
 def _request(method: str, url_path: str, body_obj: Optional[dict] = None) -> Dict[str, Any]:
     body = json.dumps(body_obj, ensure_ascii=False, separators=(",", ":")) if body_obj is not None else ""
-    req = urllib.request.Request(
-        _API_BASE + url_path,
-        data=body.encode("utf-8") if body else None,
-        method=method,
-        headers={
-            "Authorization": _build_auth(method, url_path, body),
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-            "User-Agent": "shenlun-pay/1.0",
-        },
-    )
+    try:
+        # 签名在构造请求时完成，必须放进 try：私钥缺失/损坏时应返回可读错误，
+        # 而不是抛出去变成 500。
+        req = urllib.request.Request(
+            _API_BASE + url_path,
+            data=body.encode("utf-8") if body else None,
+            method=method,
+            headers={
+                "Authorization": _build_auth(method, url_path, body),
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "User-Agent": "shenlun-pay/1.0",
+            },
+        )
+    except Exception as e:
+        print(f"[微信支付] 请求签名失败: {e}")
+        return {"error": f"请求签名失败: {e}"}
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             raw = resp.read().decode("utf-8")
