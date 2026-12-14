@@ -12,6 +12,7 @@ import PrivacyConsentModal from './components/PrivacyConsentModal';
 import { Paper, User, Question, HistoryRecord, GradingResult } from './types';
 import { API_BASE } from './constants';
 import { geminiService } from './services/geminiService';
+import { isDesktopUA } from './services/paymentService';
 import { inferQuestionCategory } from './utils/questionCategory';
 import { track } from './services/analytics';
 import { getFeaturedEntry } from './services/dailyService';
@@ -637,6 +638,14 @@ const App: React.FC = () => {
     setPendingGradePayload(selectedPaper
       ? geminiService.buildGradePayload(selectedPaper.id, selectedPaper.materials, question, answer, images)
       : undefined);
+
+    // 手机端 UA 暂未开通支付（H5 权限申请中）：跳过支付，直接批改。
+    // 等 H5 权限下来后，去掉这个分支即可让手机端走支付流程。
+    if (!isDesktopUA()) {
+      void executeGrading();
+      return;
+    }
+
     setIsPaymentModalOpen(true);
   };
 

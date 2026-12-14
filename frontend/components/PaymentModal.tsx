@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm';
 import QRCode from 'qrcode';
 import { QuestionType } from '../types';
 import { track } from '../services/analytics';
-import { createOrder, getOrderStatus, isDesktopUA, isWeChatUA } from '../services/paymentService';
+import { createOrder, getOrderStatus, isDesktopUA } from '../services/paymentService';
 
 const REPORT_EXAMPLE_MARKDOWN = `# 申论批改报告
 **试卷**：2023年公务员多省联考《申论》题（安徽A、普通选调卷）
@@ -173,7 +173,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
   const handoffRef = useRef(false);
 
   const desktop = isDesktopUA();
-  const inWeChat = isWeChatUA();
   const originalPrice = type === QuestionType.SMALL ? 0.49 : 0.99;
   // 限时促销价：小题 ¥0.19、大作文 ¥0.39（划线价为原价 0.49/0.99）
   const promoPrice = type === QuestionType.SMALL ? 0.19 : 0.39;
@@ -254,12 +253,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
   };
 
   const handleStartPay = async () => {
+    // 手机端 UA 暂未开通支付（H5 权限申请中）：直接进入批改，不发起支付。
+    // 正常情况下 App 在手机端不会打开本弹窗，这里是兜底。
+    // 等 H5 权限下来后，删掉这个分支即可让手机端走支付流程。
     if (!desktop) {
-      // 手机端 H5 本期未开通，微信内还需提示外部打开
-      setPhase('error');
-      setErrorMsg(inWeChat
-        ? '微信内暂不支持支付，请在手机浏览器中打开本页'
-        : '手机端支付功能开通中，请暂时使用电脑端完成支付');
+      onPay();
       return;
     }
     setPhase('creating');

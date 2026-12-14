@@ -23,14 +23,18 @@ export interface OrderStatus {
   refund_status: string | null;
 }
 
-/** 是否 PC 桌面端（PC 走 Native 扫码；手机浏览器 H5 本期未开通）。 */
+/**
+ * 是否 PC 桌面端。
+ * PC 走 Native 扫码支付；手机端当前暂未开通支付（H5 权限申请中），
+ * 直接进入批改，不经过支付流程。等 H5 权限下来后再放开手机端支付。
+ */
 export function isDesktopUA(): boolean {
   if (typeof navigator === "undefined") return true;
   const ua = navigator.userAgent;
   return !/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua);
 }
 
-/** 是否在微信内置浏览器（本期不支持 JSAPI，需提示外部打开）。 */
+/** 是否在微信内置浏览器（当前用于将来接入 JSAPI 支付时判断，暂未使用）。 */
 export function isWeChatUA(): boolean {
   if (typeof navigator === "undefined") return false;
   return /MicroMessenger/i.test(navigator.userAgent);
