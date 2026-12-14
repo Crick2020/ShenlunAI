@@ -57,14 +57,28 @@ def _cfg(name: str, default: str = "") -> str:
     return (os.getenv(name) or default).strip()
 
 
-def _read_pem(path: str) -> bytes:
+def _pem_wrap(b64: str, label: str) -> bytes:
+    """把 base64 正文按 64 列折行，补回 PEM 头尾行。"""
+    lines = [b64[i:i + 64] for i in range(0, len(b64), 64)]
+    return (f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n").encode()
+
+
+_PEM_LABELS = {
+    "private": "PRIVATE KEY",
+    "rsa": "RSA PRIVATE KEY",
+    "public": "PUBLIC KEY",
+    "cert": "CERTIFICATE",
+}
+
+
+def _read_pem(path: str, kind: str = "auto") -> bytes:
     """读取 PEM 文件，并兼容常见的粘贴错误。
 
-    在 Render Secret Files / 环境变量面板粘贴多行 PEM 时常见两类损坏：
+    在平台面板粘贴多行 PEM 时常出现三类损坏：
     1) 换行被存成字面量 "\\n"；
-    2) 整个 PEM 被压成一行，换行全部丢失。
-    两者都会让 cryptography 报 MalformedFraming。这里统一归一化：
-    提取 BEGIN/END 之间的 base64 正文，按 64 列重新折行。
+    2) 整个 PEM 被压成一行，换行全部丢失；
+    3) 只粘了 base64 正文，-----BEGIN/-----END----- 两行被漏掉。
+    前两种通过重排折行修复；第三种按用途（kind）补回头尾行。
     """
     with open(path, "rb") as f:
         data = f.read()
@@ -74,25 +88,47 @@ def _read_pem(path: str) -> bytes:
     if len(data) >= 2 and data[:1] in (b'"', b"'") and data[-1:] == data[:1]:
         data = data[1:-1].strip()
 
-    if b"-----BEGIN" not in data:
-        return data
-
     text = data.decode("utf-8", "ignore").replace("\\n", "\n").replace("\\r", "\r")
-    # 带加密头的 PEM（Proc-Type/DEK-Info）不能重排，原样返回
-    if "Proc-Type:" in text:
-        return text.encode()
 
-    m = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", text, re.S)
-    if not m:
-        return text.encode()
+    if "-----BEGIN" in text:
+        # 带加密头的 PEM（Proc-Type/DEK-Info）不能重排，原样返回
+        if "Proc-Type:" in text:
+            return text.encode()
+        m = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", text, re.S)
+        if not m:
+            return text.encode()
+        label, body = m.group(1), m.group(2)
+        b64 = "".join(body.split())
+        return _pem_wrap(b64, label) if b64 else text.encode()
 
-    label, body = m.group(1), m.group(2)
-    b64 = "".join(body.split())
-    if not b64:
-        return text.encode()
-    lines = [b64[i:i + 64] for i in range(0, len(b64), 64)]
-    rebuilt = f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n"
-    return rebuilt.encode()
+    # 只有 base64 正文：按用途补回 PEM 头尾
+    b64 = "".join(text.split())
+    if b64 and re.fullmatch(r"[A-Za-z0-9+/=]+", b64):
+        label = _PEM_LABELS.get(kind)
+        if label:
+            return _pem_wrap(b64, label)
+    return data
+
+
+def load_private_key(path: str):
+    """加载商户私钥；自动兼容 PKCS#8 与 PKCS#1，以及缺少头尾行的粘贴。"""
+    from cryptography.hazmat.primitives import serialization
+    try:
+        return serialization.load_pem_private_key(_read_pem(path, "private"), password=None)
+    except Exception:
+        # 可能是 PKCS#1（RSA PRIVATE KEY）格式
+        return serialization.load_pem_private_key(_read_pem(path, "rsa"), password=None)
+
+
+def load_verify_key(public_key_path: str = "", cert_path: str = ""):
+    """加载回调验签用的公钥：优先微信支付公钥，回退平台证书。"""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.x509 import load_pem_x509_certificate
+    if public_key_path:
+        return serialization.load_pem_public_key(_read_pem(public_key_path, "public"))
+    if cert_path:
+        return load_pem_x509_certificate(_read_pem(cert_path, "cert")).public_key()
+    raise RuntimeError("未配置验签公钥/平台证书")
 
 
 # ── V3 签名 / 验签 / 解密（仅真实模式用到）────────────────────────────────────
@@ -109,7 +145,7 @@ def _build_auth(method: str, url_path: str, body: str) -> str:
     key_path = _cfg("WXPAY_PRIVATE_KEY_PATH")
     if not all([mchid, serial, key_path]):
         raise RuntimeError("缺少商户凭据：WXPAY_MCHID / WXPAY_SERIAL_NO / WXPAY_PRIVATE_KEY_PATH")
-    private_key = serialization.load_pem_private_key(_read_pem(key_path), password=None)
+    private_key = load_private_key(key_path)
 
     timestamp = str(int(time.time()))
     nonce = secrets.token_hex(16)
@@ -146,13 +182,10 @@ def verify_callback(headers: Dict[str, str], body: bytes) -> bool:
 
         pub_path = _cfg("WXPAY_PLATFORM_PUBLIC_KEY_PATH")
         cert_path = _cfg("WXPAY_PLATFORM_CERT_PATH")
-        if pub_path:
-            public_key = serialization.load_pem_public_key(_read_pem(pub_path))
-        elif cert_path:
-            public_key = load_pem_x509_certificate(_read_pem(cert_path)).public_key()
-        else:
+        if not pub_path and not cert_path:
             print("[微信支付] 未配置验签公钥/平台证书，无法验签")
             return False
+        public_key = load_verify_key(pub_path, cert_path)
 
         public_key.verify(
             base64.b64decode(signature), msg.encode("utf-8"),
@@ -369,7 +402,7 @@ def validate_config() -> list:
     if _ser is not None:
         if pk and os.path.exists(pk):
             try:
-                _ser.load_pem_private_key(_read_pem(pk), password=None)
+                load_private_key(pk)
             except Exception as e:
                 problems.append(
                     f"商户私钥无法解析（{type(e).__name__}）：文件开头=\"{_head_of(pk)}\"；"
@@ -377,7 +410,7 @@ def validate_config() -> list:
                 )
         if pub and os.path.exists(pub):
             try:
-                _ser.load_pem_public_key(_read_pem(pub))
+                load_verify_key(pub, "")
             except Exception:
                 problems.append(
                     f"微信支付公钥无法解析：文件开头=\"{_head_of(pub)}\"；"
@@ -385,8 +418,7 @@ def validate_config() -> list:
                 )
         if cert and os.path.exists(cert):
             try:
-                from cryptography.x509 import load_pem_x509_certificate as _load_cert
-                _load_cert(_read_pem(cert))
+                load_verify_key("", cert)
             except Exception:
                 problems.append(
                     f"平台证书无法解析：文件开头=\"{_head_of(cert)}\"；"
