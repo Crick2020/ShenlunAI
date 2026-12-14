@@ -154,17 +154,23 @@ interface PaymentModalProps {
   onPay: () => void;
   /** 支付成功且批改完成后回传后端报告；提供时前端不再重复调用 /api/grade */
   onPaid?: (gradeResult: any) => void;
+  /** 支付成功、进入批改等待时触发：由 App 显示原有的全屏批改 Loading 界面 */
+  onGradingStart?: () => void;
+  /** 支付成功但最终失败/退款时触发：由 App 收起 Loading 并提示 */
+  onFailed?: (message: string) => void;
 }
 
-type PayPhase = 'idle' | 'creating' | 'waiting-pay' | 'grading' | 'refunded' | 'error';
+type PayPhase = 'idle' | 'creating' | 'waiting-pay' | 'handoff' | 'refunded' | 'error';
 
-const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, questionId, gradePayload, onClose, onPay, onPaid }) => {
+const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, questionId, gradePayload, onClose, onPay, onPaid, onGradingStart, onFailed }) => {
   const [showExampleMobile, setShowExampleMobile] = useState(false);
   const [phase, setPhase] = useState<PayPhase>('idle');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [orderNo, setOrderNo] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
   const pollRef = useRef<number | null>(null);
+  // 是否已把「批改等待」交回给 App（避免重复触发 onGradingStart）
+  const handoffRef = useRef(false);
 
   const desktop = isDesktopUA();
   const inWeChat = isWeChatUA();
@@ -174,9 +180,16 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
 
   // 关闭时清理轮询
   useEffect(() => {
-    if (!isOpen && pollRef.current) {
-      clearTimeout(pollRef.current);
-      pollRef.current = null;
+    if (!isOpen) {
+      if (pollRef.current) {
+        clearTimeout(pollRef.current);
+        pollRef.current = null;
+      }
+      handoffRef.current = false;
+      setPhase('idle');
+      setQrDataUrl('');
+      setErrorMsg('');
+      setOrderNo('');
     }
   }, [isOpen]);
 
@@ -199,22 +212,42 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
         }
         if (s.status === 'REFUNDED' || s.status === 'REFUND_FAILED') {
           stopPolling();
-          setPhase('refunded');
+          if (handoffRef.current) {
+            // 已在 App 的全屏 Loading 里，收起并提示
+            onFailed?.('批改未能完成，已为你自动全额退款，款项将原路退回');
+          } else {
+            setPhase('refunded');
+          }
           return;
         }
         if (s.status === 'PAY_FAILED' || s.status === 'CLOSED') {
           stopPolling();
-          setPhase('error');
-          setErrorMsg('支付未完成或订单已关闭，请重新发起');
+          if (handoffRef.current) {
+            onFailed?.('支付未完成或订单已关闭，请重新发起');
+          } else {
+            setPhase('error');
+            setErrorMsg('支付未完成或订单已关闭，请重新发起');
+          }
           return;
         }
-        // 支付成功、批改中：切换状态继续轮询
-        if (s.status === 'PAID' || s.status === 'GRADING') setPhase('grading');
+        // 支付成功 → 立即隐藏弹窗，把等待界面交回 App 原有的全屏批改 Loading。
+        // 弹窗保持挂载（isOpen 仍为 true）以便继续轮询，拿到报告后再回传。
+        if (s.status === 'PAID' || s.status === 'GRADING') {
+          if (!handoffRef.current) {
+            handoffRef.current = true;
+            setPhase('handoff');
+            onGradingStart?.();
+          }
+        }
         pollRef.current = window.setTimeout(tick, 1500);
       } catch (e: any) {
         stopPolling();
-        setPhase('error');
-        setErrorMsg(e?.message || '查询支付状态失败');
+        if (handoffRef.current) {
+          onFailed?.(e?.message || '查询批改状态失败，请稍后在历史记录中查看');
+        } else {
+          setPhase('error');
+          setErrorMsg(e?.message || '查询支付状态失败');
+        }
       }
     };
     pollRef.current = window.setTimeout(tick, 1500);
@@ -250,6 +283,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
   };
 
   if (!isOpen) return null;
+  // 支付成功后不再占用屏幕：隐藏弹窗，由 App 显示原有的全屏「正在深度阅卷中」界面。
+  // 组件保持挂载，轮询继续，拿到报告后通过 onPaid 回传。
+  if (phase === 'handoff') return null;
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-0 md:p-6 lg:p-8 animate-in fade-in duration-300">
@@ -294,14 +330,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
             </div>
 
             {/* 二维码 / 支付状态区 */}
-            {(phase === 'waiting-pay' || phase === 'grading') && qrDataUrl && (
+            {(phase === 'waiting-pay') && qrDataUrl && (
               <div className="flex flex-col items-center pt-1">
                 <div className="bg-white p-4 rounded-[32px] shadow-[0_15px_40px_rgba(0,0,0,0.06)] border border-black/[0.03] mb-4">
                   <img src={qrDataUrl} className="w-44 h-44 rounded-xl" alt="微信支付二维码" />
                 </div>
                 <div className="flex items-center space-x-2 text-[#07c160] font-bold text-xs bg-[#07c160]/5 px-5 py-2 rounded-full border border-[#07c160]/10">
                   <i className="fab fa-weixin text-base"></i>
-                  <span>{phase === 'grading' ? '支付成功，批改中…' : '请使用微信扫码支付'}</span>
+                  <span>请使用微信扫码支付</span>
                 </div>
                 {orderNo && (
                   <p className="mt-3 text-[10px] text-[#86868b] font-mono break-all text-center px-2">订单号 {orderNo}</p>
@@ -328,9 +364,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
               </button>
             )}
 
-            {(phase === 'creating' || phase === 'waiting-pay' || phase === 'grading') && (
+            {(phase === 'creating' || phase === 'waiting-pay') && (
               <button disabled className="w-full bg-[#e8e8ed] text-[#86868b] py-3 rounded-[20px] font-bold text-sm cursor-not-allowed">
-                {phase === 'creating' ? '正在创建订单…' : phase === 'grading' ? '批改进行中…' : '等待扫码支付…'}
+                {phase === 'creating' ? '正在创建订单…' : '等待扫码支付…'}
               </button>
             )}
 

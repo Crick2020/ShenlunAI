@@ -808,6 +808,13 @@ const App: React.FC = () => {
           onClose={() => setIsPaymentModalOpen(false)}
           onPay={executeGrading}
           onPaid={handlePaidReport}
+          onGradingStart={() => setIsGrading(true)}
+          onFailed={(msg) => {
+            // 支付成功但批改最终失败/已退款：收起全屏 Loading，关闭支付弹窗并提示
+            setIsGrading(false);
+            setIsPaymentModalOpen(false);
+            alert(msg);
+          }}
         />
       )}
 
