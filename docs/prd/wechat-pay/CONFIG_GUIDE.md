@@ -65,6 +65,11 @@ head -1 apiclient_key.pem    # 应为 -----BEGIN PRIVATE KEY-----（或 BEGIN RS
 head -1 wechatpay_pub.pem    # 应为 -----BEGIN PUBLIC KEY-----
 ```
 
+> **粘贴时务必连头尾行一起复制**：`-----BEGIN ...-----` 与 `-----END ...-----` 这两行不能丢。
+> 只粘 base64 正文是常见错误（线上真实踩过）。代码已做兼容（会自动补回头尾行、
+> 还原被转义成 `\n` 的换行、把压成一行的 PEM 重新折行），但仍建议粘贴完整 PEM。
+> 粘错时 `GET /api/pay/health` 会直接报「无法解析」并附上文件开头内容，便于定位。
+
 - 私钥如果拿到的是 `apiclient_cert.pem`（开头 `BEGIN CERTIFICATE`），那是**商户证书**不是私钥，签名会失败。
 - 公钥如果开头是 `BEGIN CERTIFICATE`，说明你拿到的是**平台证书**，此时应改用 `WXPAY_PLATFORM_CERT_PATH` 而不是 `WXPAY_PLATFORM_PUBLIC_KEY_PATH`。
 
