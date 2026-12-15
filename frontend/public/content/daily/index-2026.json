@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-16",
+    "slug": "2026-12-16",
+    "edition": 1,
+    "title": "识变应变求变，赢得发展主动权",
+    "keywords": [
+      "识变应变求变",
+      "扩大内需",
+      "科技创新",
+      "统筹安全开放",
+      "发展主动权"
+    ],
+    "summary": "《识变应变求变，赢得发展主动权》根据中国经济网·好评中国（2026-12-15）同名评论改写而成，围绕“把握新情况、争取主动权”这一核心考点展开。全文采用“总论点+三个并列分论点+结尾”结构：总论点提出唯有以扩大内需筑牢根基、以科技创新激活动能、以统筹安全开放拓展空间，才能识变应变求变；三个分论点分别从畅通循环稳住基本盘、转型升级培育新优势、守牢底线打开新格局展开论证；结尾回扣标题、收束分论点。本讲义按“改写范文+老师逐段解析”拆解5个段落，供申论大作文与面试备考使用。",
+    "source": {
+      "newspaper": "中国经济网",
+      "paperDate": "2026-12-15",
+      "page": "",
+      "column": "好评中国",
+      "author": "林伟",
+      "charCount": 1199,
+      "originalUrl": "http://views.ce.cn/view/ent/202612/t20261215_3331021.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 79
+    },
+    "status": "published",
+    "generatedAt": "2026-12-16T03:35:02+08:00",
+    "contentHash": "sha256:b1c28212f0e88e0ad1a3eeedae8292a64ced3675f2d07b459168ba82929c51ce"
+  },
+  {
     "date": "2026-12-14",
     "slug": "2026-12-14",
     "edition": 1,
