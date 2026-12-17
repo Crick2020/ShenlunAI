@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-17",
+    "slug": "2026-12-17",
+    "edition": 1,
+    "title": "扎扎实实筑牢产业根基 在基层一线蓄力向新",
+    "keywords": [
+      "现代化产业体系",
+      "实体经济",
+      "创新融合",
+      "新质生产力",
+      "基层实干"
+    ],
+    "summary": "《扎扎实实筑牢产业根基 在基层一线蓄力向新》根据共产党员网·先锋文汇（2026-12-16）同名文章改写而成，围绕“基层如何落实建设现代化产业体系部署”这一考点展开。总论点为：唯有以实干稳企兴企、以创新融合赋能、以因地制宜向新，才能为现代化产业体系建设筑牢基层支撑。全文采用并列式结构，分论点一“筑牢实体经济根基，在稳企兴企中夯实产业底盘”、分论点二“推动创新融合赋能，在技改升级中激活产业动能”、分论点三“因地制宜向新而行，在培育新质生产力中开拓产业新局”，结尾回扣标题并收拢三个分论点。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-16",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1646,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6824882"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 84
+    },
+    "status": "published",
+    "generatedAt": "2026-12-17T13:57:05+08:00",
+    "contentHash": "sha256:fd74893e12b410da167547fe9f5f56c8cf49dfbd7347830f01358e98f36c8961"
+  },
+  {
     "date": "2026-12-16",
     "slug": "2026-12-16",
     "edition": 1,
