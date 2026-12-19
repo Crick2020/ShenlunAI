@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-19",
+    "slug": "2026-12-19",
+    "edition": 1,
+    "title": "筑牢“三农”压舱石 夯实中国式现代化根基",
+    "keywords": [
+      "粮食安全",
+      "乡村振兴",
+      "党建引领",
+      "农业农村现代化",
+      "压舱石"
+    ],
+    "summary": "《筑牢“三农”压舱石 夯实中国式现代化根基》根据《人民日报》2026-12-19 第 01 版「社论」（2026-12-19）原题《持续筑牢发展基础，推动农业农村现代化》改写而成，围绕“三农”工作在中国式现代化全局中的基础地位展开。总论点为“唯有以粮食安全固根本、以乡村振兴增动能、以党建引领强治理，才能持续筑牢农业农村发展基础”，下设三个并列分论点：粮食安全固根本、乡村振兴增动能、党建引领强治理，结尾回扣“压舱石”比喻并收拢三者关系。本讲义按「改写范文 + 老师逐段解析」拆解 5 个段落，供申论大作文与面试备考使用。",
+    "source": {
+      "newspaper": "人民日报",
+      "paperDate": "2026-12-19",
+      "page": "第 01 版",
+      "column": "社论",
+      "author": "第 01 版）",
+      "charCount": 1219,
+      "originalUrl": "https://paper.people.com.cn/rmrb/pc/content/202612/19/content_30197808.html"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 81
+    },
+    "status": "published",
+    "generatedAt": "2026-12-19T13:17:24+08:00",
+    "contentHash": "sha256:92be2de7eabb510d33b241930f3bbccc8dea83844a8a4cba526f9927e0d8afd7"
+  },
+  {
     "date": "2026-12-18",
     "slug": "2026-12-18",
     "edition": 1,
