@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-20",
+    "slug": "2026-12-20",
+    "edition": 1,
+    "title": "以严明纪律激发干事创业活力",
+    "keywords": [
+      "全面从严治党",
+      "从严治吏",
+      "容错纠错",
+      "严管厚爱",
+      "担当作为"
+    ],
+    "summary": "《以严明纪律激发干事创业活力》根据中国经济网·经点热评（2026-12-18）原题《全面从严治党，激发干事创业积极性》改写而成，围绕“全面从严治党非但没有挫伤干部积极性，反而从根本上激发积极性”这一核心判断，以“纪律规矩既是‘紧箍咒’，更是‘护身符’”为总论点，下设三个并列分论点：以明边界稳定预期、以护公平健全激励、以严管厚爱优化环境，结尾回扣标题并收拢三个分论点，形成“总—分—总”的并列式论证结构。",
+    "source": {
+      "newspaper": "中国经济网",
+      "paperDate": "2026-12-18",
+      "page": "",
+      "column": "经点热评",
+      "author": "吕品系中央党校",
+      "charCount": 1260,
+      "originalUrl": "http://views.ce.cn/view/ent/202612/t20261218_3334037.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 76
+    },
+    "status": "published",
+    "generatedAt": "2026-12-20T13:06:52+08:00",
+    "contentHash": "sha256:31266a123ad0cb8b720e46adb40192759b100466582e2602b5b6d5047552b27c"
+  },
+  {
     "date": "2026-12-19",
     "slug": "2026-12-19",
     "edition": 1,
