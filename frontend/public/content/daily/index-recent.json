@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-21",
+    "slug": "2026-12-21",
+    "edition": 1,
+    "title": "以人才活水激发乡村产业新动能",
+    "keywords": [
+      "人才振兴",
+      "乡村产业",
+      "基层治理",
+      "双向赋能",
+      "联农带农"
+    ],
+    "summary": "《以人才活水激发乡村产业新动能》根据人民论坛网·人民论坛网评（2026-12-21）改写而成，围绕乡村特色产业提质增效这一考点，以“人才活水”比喻人才对产业的激活作用。总论点为：唯有以人才盘活乡土资源、以治理厚植创业沃土、以实践释放人才价值，才能让乡村特色产业提质增效、行稳致远。三个分论点呈并列式结构，分别聚焦“盘活资源”“厚植沃土”“释放价值”，按“引才—留才—用才”的逻辑展开，结尾以排比收束升华。",
+    "source": {
+      "newspaper": "人民论坛网",
+      "paperDate": "2026-12-21",
+      "page": "",
+      "column": "人民论坛网评",
+      "author": "",
+      "charCount": 1099,
+      "originalUrl": "https://www.rmlt.com.cn/2026/1221/759780.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 76
+    },
+    "status": "published",
+    "generatedAt": "2026-12-21T13:46:30+08:00",
+    "contentHash": "sha256:34a62e60e3084ea49c7a5b798fab8874222dc73b7c74b531b00b0c3b8bfef4c5"
+  },
+  {
     "date": "2026-12-20",
     "slug": "2026-12-20",
     "edition": 1,
