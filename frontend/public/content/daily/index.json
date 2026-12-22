@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-22",
+    "slug": "2026-12-22",
+    "edition": 1,
+    "title": "建强农村基层党组织 筑牢乡村全面振兴根基",
+    "keywords": [
+      "农村基层党组织",
+      "乡村全面振兴",
+      "党建引领",
+      "联农带农",
+      "乡村善治"
+    ],
+    "summary": "《建强农村基层党组织 筑牢乡村全面振兴根基》根据共产党员网·先锋文汇（2026年12月21日）同名文章改写而成，围绕“组织振兴是乡村振兴的根本保障”这一核心考点展开。总论点为：唯有以过硬队伍扛起振兴重担、以特色产业拓宽增收路径、以乡村善治涵养文明新风，才能把组织优势转化为发展优势。全文按“总论点—三个并列分论点—结尾”结构展开，三个分论点句式平行、逻辑并列，分别从队伍建设、产业发展、治理有效三个维度论证建强农村基层党组织的实践路径。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-21",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1308,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6827435"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 88
+    },
+    "status": "published",
+    "generatedAt": "2026-12-22T14:47:38+08:00",
+    "contentHash": "sha256:40fca6c926232bd43d08f50b920629d597c728d9206e60bf9b31de8b35340fbb"
+  },
+  {
     "date": "2026-12-21",
     "slug": "2026-12-21",
     "edition": 1,
