@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-23",
+    "slug": "2026-12-23",
+    "edition": 1,
+    "title": "以雪为令筑防线 以行践诺暖民心",
+    "keywords": [
+      "防灾减灾",
+      "基层治理",
+      "民生兜底",
+      "担当作为",
+      "应急管理"
+    ],
+    "summary": "《以雪为令筑防线 以行践诺暖民心》根据共产党员网·先锋文汇（2026年12月22日）原题《数九寒天筑牢风雪防线 守护群众平安过冬》改写而成，围绕低温雨雪冰冻天气下的治理能力与初心使命展开。总论点以“预”为先筑牢防线、以“冲”为要挺膺担当、以“兜”为底守护民生，三个分论点呈并列式结构，分别从应急预防、一线担当、民生兜底三个层面展开，结尾回扣标题并收束全篇，是典型的“总—分—总”申论大作文骨架。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-22",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1334,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6828402"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 88
+    },
+    "status": "published",
+    "generatedAt": "2026-12-23T14:06:18+08:00",
+    "contentHash": "sha256:8af7fdfdc544075fbbf9e0bbf9c52c7b3e8a015023a11ed6cd0719b0ac21477f"
+  },
+  {
     "date": "2026-12-22",
     "slug": "2026-12-22",
     "edition": 1,
