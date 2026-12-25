@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-25",
+    "slug": "2026-12-25",
+    "edition": 1,
+    "title": "凝聚银发力量 书写桑榆华章",
+    "keywords": [
+      "银发力量",
+      "老干部工作",
+      "政治引领",
+      "激励关怀",
+      "服务保障"
+    ],
+    "summary": "《凝聚银发力量 书写桑榆华章》根据人民论坛网·人民论坛网评（2026年12月24日）改写而成，围绕离退休干部党建与老干部工作，以“政治引领铸魂、激励关怀聚力、服务保障暖心”为总论点，下设三个并列式分论点：以政治引领铸魂永葆政治本色、以激励关怀聚力激活银发动力、以服务保障暖心织密幸福网络，结尾引用古诗回扣标题并收拢分论点，形成“总—分—总”的并列式申论大作文结构。",
+    "source": {
+      "newspaper": "人民论坛网",
+      "paperDate": "2026-12-24",
+      "page": "",
+      "column": "人民论坛网评",
+      "author": "",
+      "charCount": 1102,
+      "originalUrl": "https://www.rmlt.com.cn/2026/1224/759996.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 88
+    },
+    "status": "published",
+    "generatedAt": "2026-12-25T14:07:11+08:00",
+    "contentHash": "sha256:66a1c390a618688dbd2e754a45347da9f93994bcee3e6697b46461a102437333"
+  },
+  {
     "date": "2026-12-24",
     "slug": "2026-12-24",
     "edition": 1,
