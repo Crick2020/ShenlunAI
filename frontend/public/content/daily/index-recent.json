@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-26",
+    "slug": "2026-12-26",
+    "edition": 1,
+    "title": "以金融活水润泽天府，以实干担当服务大局",
+    "keywords": [
+      "金融为民",
+      "高质量发展",
+      "开放融通",
+      "创新赋能",
+      "普惠下沉"
+    ],
+    "summary": "《以金融活水润泽天府，以实干担当服务大局》根据《人民日报》2026-12-26 第 05 版（2026-12-26）原题《中国银行四川省分行 以高质量金融服务助力四川高质量发展》改写而成，围绕金融如何服务地方高质量发展展开。总论点为：唯有以开放融通拓展格局、以创新赋能锻造引擎、以普惠下沉温暖民生，才能让高质量金融服务成为四川高质量发展的坚实支撑。全文采用并列式结构，三个分论点句式平行，分别从开放融通、创新赋能、普惠下沉三个维度展开，结尾回扣标题、收拢分论点。本讲义按「改写范文 + 老师逐段解析」拆解 5 个段落。",
+    "source": {
+      "newspaper": "人民日报",
+      "paperDate": "2026-12-26",
+      "page": "第 05 版",
+      "column": "",
+      "author": "第 05 版）",
+      "charCount": 1277,
+      "originalUrl": "https://paper.people.com.cn/rmrb/pc/content/202612/26/content_30200006.html"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 79
+    },
+    "status": "published",
+    "generatedAt": "2026-12-26T13:58:22+08:00",
+    "contentHash": "sha256:ca04a9e0a226fd38110b9bd485ee9cc8fbaecce3dc9afd91469af982310e20c5"
+  },
+  {
     "date": "2026-12-25",
     "slug": "2026-12-25",
     "edition": 1,
