@@ -323,7 +323,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
                   <span className="text-lg md:text-xl font-bold mr-1 line-through">¥</span>
                   <span className="text-2xl md:text-3xl font-bold tracking-tighter line-through">{originalPrice.toFixed(2)}</span>
                 </div>
-                <div className="text-[#34c759] font-black text-2xl md:text-3xl tracking-tight">限时¥{promoPrice.toFixed(2)}</div>
+                <div className="text-[#34c759] font-black text-2xl md:text-3xl tracking-tight">
+                  {/* H5（手机端）保留原有「限时免费」文案；PC 端显示限时促销价 */}
+                  {desktop ? `限时¥${promoPrice.toFixed(2)}` : '限时免费'}
+                </div>
               </div>
             </div>
 
@@ -353,32 +356,44 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, type, paperId, ques
           </div>
 
           <div className="mt-6 space-y-3">
-            {phase === 'idle' && (
+            {!desktop ? (
+              /* H5（手机端）：保留原有免费流程，点击直接批改，不创建订单、不收款 */
               <button
-                onClick={() => { track.paymentModalConfirm(paperId); handleStartPay(); }}
-                className="w-full bg-[#07c160] text-white py-4 rounded-[20px] font-bold text-base shadow-xl shadow-green-500/20 active:scale-[0.98] transition-all"
+                onClick={() => { track.paymentModalConfirm(paperId); onPay(); }}
+                className="w-full bg-[#07c160] text-white py-4 rounded-[20px] font-bold text-base shadow-xl shadow-green-500/20 active:scale-[0.98] transition-all flex items-center justify-center"
               >
-                <span>确认支付并批改</span>
+                <span>立即批改</span>
               </button>
-            )}
+            ) : (
+              <>
+                {phase === 'idle' && (
+                  <button
+                    onClick={() => { track.paymentModalConfirm(paperId); handleStartPay(); }}
+                    className="w-full bg-[#07c160] text-white py-4 rounded-[20px] font-bold text-base shadow-xl shadow-green-500/20 active:scale-[0.98] transition-all"
+                  >
+                    <span>确认支付并批改</span>
+                  </button>
+                )}
 
-            {(phase === 'creating' || phase === 'waiting-pay') && (
-              <button disabled className="w-full bg-[#e8e8ed] text-[#86868b] py-3 rounded-[20px] font-bold text-sm cursor-not-allowed">
-                {phase === 'creating' ? '正在创建订单…' : '等待扫码支付…'}
-              </button>
-            )}
+                {(phase === 'creating' || phase === 'waiting-pay') && (
+                  <button disabled className="w-full bg-[#e8e8ed] text-[#86868b] py-3 rounded-[20px] font-bold text-sm cursor-not-allowed">
+                    {phase === 'creating' ? '正在创建订单…' : '等待扫码支付…'}
+                  </button>
+                )}
 
-            {(phase === 'error' || phase === 'refunded') && (
-              <button
-                onClick={() => { setPhase('idle'); setQrDataUrl(''); setErrorMsg(''); }}
-                className="w-full bg-[#0071e3] text-white py-3 rounded-[20px] font-bold text-sm hover:opacity-95 transition-all"
-              >
-                重新发起
-              </button>
-            )}
+                {(phase === 'error' || phase === 'refunded') && (
+                  <button
+                    onClick={() => { setPhase('idle'); setQrDataUrl(''); setErrorMsg(''); }}
+                    className="w-full bg-[#0071e3] text-white py-3 rounded-[20px] font-bold text-sm hover:opacity-95 transition-all"
+                  >
+                    重新发起
+                  </button>
+                )}
 
-            {phase === 'error' && errorMsg && (
-              <p className="text-center text-xs text-[#a32d2d] font-medium px-4">{errorMsg}</p>
+                {phase === 'error' && errorMsg && (
+                  <p className="text-center text-xs text-[#a32d2d] font-medium px-4">{errorMsg}</p>
+                )}
+              </>
             )}
 
             {/* Report Example Button */}
