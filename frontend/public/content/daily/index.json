@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-28",
+    "slug": "2026-12-28",
+    "edition": 1,
+    "title": "提升乡村颜值 带动产业增值",
+    "keywords": [
+      "乡村建设",
+      "城乡融合",
+      "人居环境",
+      "要素流动",
+      "治理有效"
+    ],
+    "summary": "《提升乡村颜值 带动产业增值》根据人民论坛网·人民论坛网评（2026-12-28）改写而成，围绕城乡融合背景下乡村建设如何把“颜值”转化为“价值”展开。总论点：唯有以环境提质筑牢宜居之基、以要素流动激活资源之势、以治理有效厚植发展之壤，才能让乡村颜值真正转化为产业增值。三个分论点呈并列式：环境提质筑牢宜居之基、要素流动激活资源之势、治理有效厚植发展之壤，分别对应“补齐短板—双向流动—规范共享”的递进逻辑，结尾回扣标题、收拢分论点并升华愿景。",
+    "source": {
+      "newspaper": "人民论坛网",
+      "paperDate": "2026-12-28",
+      "page": "",
+      "column": "人民论坛网评",
+      "author": "",
+      "charCount": 1193,
+      "originalUrl": "https://www.rmlt.com.cn/2026/1228/760091.shtml"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 79
+    },
+    "status": "published",
+    "generatedAt": "2026-12-28T14:43:30+08:00",
+    "contentHash": "sha256:6da458c1ad8e465451c37a775ac25757ad6f85cc19c4250c72696e58a0f23b8a"
+  },
+  {
     "date": "2026-12-26",
     "slug": "2026-12-26",
     "edition": 1,
