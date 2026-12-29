@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-29",
+    "slug": "2026-12-29",
+    "edition": 1,
+    "title": "以新时代“枫桥经验”书写基层善治新篇章",
+    "keywords": [
+      "枫桥经验",
+      "基层治理",
+      "党建引领",
+      "人民至上",
+      "源头治理"
+    ],
+    "summary": "《以新时代“枫桥经验”书写基层善治新篇章》根据共产党员网·先锋文汇2026年12月25日文章《用好新时代“枫桥经验” 书写基层治理新篇章》改写而成，围绕基层善治这一核心考点，以中央农村工作会议部署为引，提出总论点：唯有以党建引领把准方向、以人民至上凝聚合力、以源头治理提升效能，才能把新时代“枫桥经验”转化为治理实践。全文按“总论点—三个并列分论点—结尾”结构展开，三个分论点句式平行、逻辑互补，分别从组织保障、价值立场、方法路径三个维度论证基层治理现代化。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-25",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1267,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6830644"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 69
+    },
+    "status": "published",
+    "generatedAt": "2026-12-29T15:13:49+08:00",
+    "contentHash": "sha256:a84d2244cb14b08df267895b942c9f5a11a5a2e75ee653dc1a2c14c3260301e6"
+  },
+  {
     "date": "2026-12-28",
     "slug": "2026-12-28",
     "edition": 1,
