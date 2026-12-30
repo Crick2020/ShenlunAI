@@ -385,6 +385,31 @@ def _poll_refund(out_refund_no: str, out_trade_no: str, max_tries: int = 30, int
 
 
 # ── 状态查询 ──────────────────────────────────────────────────────────────────
+@router.get("/api/pay/query/{out_trade_no}")
+async def query_wechat_order(out_trade_no: str):
+    """运维查单：直接向微信查询该订单真实状态（不依赖本地订单表）。
+
+    用途：本地订单丢失（如未配 PAY_DB_PATH 重启后）或商户平台显示异常时，
+    以微信侧 trade_state 为准：SUCCESS / NOTPAY / CLOSED / REFUND / PAYERROR 等。
+    """
+    r = wxpay.query_order(out_trade_no)
+    if r.get("error"):
+        return JSONResponse(
+            {"code": 1, "message": r.get("error"), "detail": r.get("detail", "")},
+            status_code=502,
+        )
+    return {
+        "code": 0,
+        "out_trade_no": out_trade_no,
+        "trade_state": r.get("trade_state"),
+        "trade_state_desc": r.get("trade_state_desc"),
+        "transaction_id": r.get("transaction_id"),
+        "amount": r.get("amount"),
+        "success_time": r.get("success_time"),
+        "mock": bool(r.get("mock")),
+    }
+
+
 @router.get("/api/pay/order/{out_trade_no}")
 async def get_order_status(out_trade_no: str):
     order = pay_db.get_order(out_trade_no)
