@@ -13,6 +13,7 @@ mock 测试入口：
 - POST /api/pay/mock/refund {out_trade_no}  模拟退款结果回调
 """
 
+import hmac
 import json
 import os
 import threading
@@ -33,6 +34,25 @@ _MOCK_GRADE_DELAY = 1.0
 
 def _resp_ok(msg: str = "success") -> Dict[str, Any]:
     return {"code": 0, "message": msg}
+
+
+def _require_admin(request: Request) -> Optional[JSONResponse]:
+    """运维接口鉴权：校验环境变量 PAY_ADMIN_TOKEN。
+
+    支持两种传法：请求头 X-Admin-Token，或查询参数 ?token=。
+    未配置 PAY_ADMIN_TOKEN 时一律拒绝（安全默认：运维接口默认关闭）。
+    通过校验返回 None。
+    """
+    expected = (os.getenv("PAY_ADMIN_TOKEN") or "").strip()
+    if not expected:
+        return JSONResponse(
+            {"code": 1, "message": "运维接口未启用：请在服务端配置环境变量 PAY_ADMIN_TOKEN"},
+            status_code=403,
+        )
+    got = request.headers.get("x-admin-token") or request.query_params.get("token") or ""
+    if not got or not hmac.compare_digest(got, expected):
+        return JSONResponse({"code": 1, "message": "无权限：令牌不正确"}, status_code=403)
+    return None
 
 
 # ── 待支付订单守护：主动查单兜底 + 超时关闭 ────────────────────────────────────
@@ -386,12 +406,15 @@ def _poll_refund(out_refund_no: str, out_trade_no: str, max_tries: int = 30, int
 
 # ── 状态查询 ──────────────────────────────────────────────────────────────────
 @router.get("/api/pay/query/{out_trade_no}")
-async def query_wechat_order(out_trade_no: str):
+async def query_wechat_order(out_trade_no: str, request: Request):
     """运维查单：直接向微信查询该订单真实状态（不依赖本地订单表）。
 
     用途：本地订单丢失（如未配 PAY_DB_PATH 重启后）或商户平台显示异常时，
     以微信侧 trade_state 为准：SUCCESS / NOTPAY / CLOSED / REFUND / PAYERROR 等。
     """
+    denied = _require_admin(request)
+    if denied:
+        return denied
     r = wxpay.query_order(out_trade_no)
     if r.get("error"):
         return JSONResponse(
@@ -493,17 +516,26 @@ async def pay_health():
 
 
 @router.get("/api/pay/orders")
-async def list_orders(status: Optional[str] = None, limit: int = 100):
+async def list_orders(request: Request, status: Optional[str] = None, limit: int = 100):
+    denied = _require_admin(request)
+    if denied:
+        return denied
     return {"code": 0, "orders": pay_db.list_orders(status, limit)}
 
 
 @router.get("/api/pay/refunds")
-async def list_refunds(limit: int = 100):
+async def list_refunds(request: Request, limit: int = 100):
+    denied = _require_admin(request)
+    if denied:
+        return denied
     return {"code": 0, "refunds": pay_db.list_refunds(limit)}
 
 
 @router.get("/api/pay/events")
-async def list_events(out_trade_no: Optional[str] = None, limit: int = 200):
+async def list_events(request: Request, out_trade_no: Optional[str] = None, limit: int = 200):
+    denied = _require_admin(request)
+    if denied:
+        return denied
     return {"code": 0, "events": pay_db.list_events(out_trade_no, limit)}
 
 

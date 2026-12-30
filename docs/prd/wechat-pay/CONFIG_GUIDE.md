@@ -444,3 +444,26 @@ PAY_MOCK=true PAY_DB_PATH=/tmp/pay_e2e.db /usr/local/bin/python3 -m uvicorn main
 | 大作文 | ¥0.99 | ¥0.39 |
 
 收款金额在 `backend/wxpay.py` 的 `price_cents()`，前端展示在 `PaymentModal.tsx`。改价时两处要一致（长期方案见需求澄清里的 `pricing_config` 表建议，本期未做）。
+
+---
+
+## 7. 运营查询页（只读）
+
+**入口**：`https://shenlun.zaoxin.fun/?admin=pay`
+
+首次进入需输入运维令牌（对应服务端环境变量 `PAY_ADMIN_TOKEN`），令牌只保存在本机浏览器。
+
+**服务端配置**：在 Render → Environment Variables 添加 `PAY_ADMIN_TOKEN=<32位随机串>`。
+未配置时，所有运维接口返回 403（安全默认：运维接口默认关闭）。
+
+**页面能力**：
+- 按商户订单号查单：调微信查单接口拿 `trade_state`（权威状态），并显示本地订单状态
+- 最近订单列表（本地库）、退款记录、按订单查看事件链
+
+**接口鉴权**：以下接口需带 `X-Admin-Token` 头或 `?token=` 参数：
+`GET /api/pay/query/{out_trade_no}`、`GET /api/pay/orders`、`GET /api/pay/refunds`、`GET /api/pay/events`
+
+> 说明：`GET /api/pay/order/{out_trade_no}`（用户前端轮询用）与 `GET /api/pay/health` 保持公开。
+>
+> **关于商户平台显示「未知」**：那是列表页展示值，不是标准交易状态。以查单接口返回为准——
+> `SUCCESS` 才是已收款；`CLOSED` 表示订单已关闭（我们下单设了 15 分钟有效期，超时未付即关闭）。
