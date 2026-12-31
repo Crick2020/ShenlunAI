@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-31",
+    "slug": "2026-12-31",
+    "edition": 1,
+    "title": "察实情出实招求实效 以实干担当建功基层一线",
+    "keywords": [
+      "基层治理",
+      "调查研究",
+      "实干担当",
+      "正确政绩观",
+      "形式主义"
+    ],
+    "summary": "《察实情出实招求实效 以实干担当建功基层一线》根据共产党员网·先锋文汇（2026-12-30）原题《察实情出实招求实效 实干担当建功基层一线》改写而成，围绕基层青年干部如何以实干担当建功一线展开。总论点为唯有以躬身入局的自觉察实情、以攻坚克难的担当出实招、以久久为功的定力求实效，才能把民生实事办到群众心坎上；三个分论点并列展开：在调查研究中摸清实情、在破解难题中拿出实招、在久久为功中务求实效，结构为并列式，结尾回扣三个关键词并升华。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-30",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "全部作品",
+      "charCount": 1300,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6833383"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 79
+    },
+    "status": "published",
+    "generatedAt": "2026-12-31T14:29:03+08:00",
+    "contentHash": "sha256:92d89a2a31fdb29d7bb1d0aa9ad414ee2f3a44667a0ad84183f9d4baebbfb3e5"
+  },
+  {
     "date": "2026-12-30",
     "slug": "2026-12-30",
     "edition": 1,
