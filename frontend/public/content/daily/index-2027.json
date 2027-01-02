@@ -1,5 +1,42 @@
 [
   {
+    "date": "2027-01-02",
+    "slug": "2027-01-02",
+    "edition": 1,
+    "title": "循足迹悟初心 以实干赴新程",
+    "keywords": [
+      "人民至上",
+      "绿色发展",
+      "守正创新",
+      "实干担当",
+      "初心使命"
+    ],
+    "summary": "《循足迹悟初心 以实干赴新程》根据共产党员网·先锋文汇（2026-12-29）原题《循着总书记年度足迹 读懂跨越山水的情深不变》改写而成，围绕习近平总书记年度考察足迹展开，总论点是以人民立场厚植执政根基、以绿色理念筑牢生态屏障、以创新锐气激荡发展动能，三个分论点分别论证人民至上的赤子情怀、绿色发展的生态根基、守正创新的奋进力量，采用并列式结构，结尾回扣标题、收拢分论点并升华。",
+    "source": {
+      "newspaper": "共产党员网",
+      "paperDate": "2026-12-29",
+      "page": "",
+      "column": "先锋文汇",
+      "author": "聚力攻坚",
+      "charCount": 1654,
+      "originalUrl": "https://tougao.12371.cn/gaojian.php?tid=6832521"
+    },
+    "segmentCount": 5,
+    "structure": {
+      "status": "standard",
+      "score": 100,
+      "subThesisCount": 3,
+      "hasThesis": true,
+      "hasConclusion": true,
+      "strictPass": true,
+      "pattern": "并列式（句式平行）",
+      "essayFlavor": 74
+    },
+    "status": "published",
+    "generatedAt": "2027-01-02T14:27:17+08:00",
+    "contentHash": "sha256:ceccf806082f1d506dcaee4843220b914e663c073fbeb191309e13093d9fa741"
+  },
+  {
     "date": "2027-01-01",
     "slug": "2027-01-01",
     "edition": 1,
